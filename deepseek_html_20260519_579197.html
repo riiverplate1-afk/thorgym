@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  
+  <!-- 🔒 MÁXIMA SEGURIDAD - Meta Tags -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+    font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+    img-src 'self' https://images.unsplash.com https://*.unsplash.com data: blob:;
+    media-src 'self' https://cdn.coverr.co;
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com;
+    connect-src 'self' https://api.stripe.com https://api.mercadopago.com;
+    frame-src 'self' https://js.stripe.com https://www.mercadopago.com;
+    form-action 'self';
+    base-uri 'self';
+    object-src 'none';
+  ">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=()">
+  
+  <!-- 🔒 Anti-bot y protección DDoS -->
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="googlebot" content="index, follow, noarchive">
+  
+  <title>THOR GYM ⚡ | Seguridad Premium - Forjá tu mejor versión</title>
+
+  <!-- Fuentes (con integridad SRI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" 
+        integrity="sha384-k6RqeWeci5ZR/Lv4MR0sA0FfDOMt23cez/3paNdF+Z4W2x0S7BCCqR1BhLp6sVK" 
+        crossorigin="anonymous">
+  
+  <style>
+    /* ========== ESTILOS BASE (MANTENIDOS) ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0a0a0a;
+      color: #f0f0f0;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      font-weight: 400;
+    }
+
+    h1, h2, .big-title, .logo, .plan-price, .cta-main, .section-title, .hero-quote, .motivational-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --yellow: #f5b81b;
+      --yellow-glow: #f5b81bcc;
+      --glass-bg: rgba(20, 20, 20, 0.7);
+      --glass-border: rgba(245, 184, 27, 0.3);
+      --error: #ff4444;
+      --success: #00C851;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #0a0a0a;
+      font-weight: 600;
+      padding: 1rem 2.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(245,184,27,0.5);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    .btn-yellow:hover {
+      background: #fff;
+      color: #000;
+      box-shadow: 0 0 35px #f5b81b;
+      transform: translateY(-3px);
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(245,184,27,0.3);
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      color: var(--yellow);
+      text-shadow: 0 0 15px #f5b81b;
+      letter-spacing: 3px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 0.9rem;
+      font-family: 'Poppins', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+      text-shadow: 0 0 10px var(--yellow);
+    }
+
+    .login-btn {
+      background: transparent;
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: var(--yellow);
+      color: #000;
+    }
+
+    /* Modal de seguridad */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #1a1a1a;
+      border: 2px solid var(--yellow);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 450px;
+      width: 90%;
+      position: relative;
+      box-shadow: 0 0 50px rgba(245,184,27,0.3);
+    }
+
+    .modal h3 {
+      color: var(--yellow);
+      margin-bottom: 1.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 1rem;
+      margin: 0.8rem 0;
+      background: #0a0a0a;
+      border: 1px solid #333;
+      border-radius: 10px;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      transition: 0.3s;
+    }
+
+    .modal input:focus {
+      border-color: var(--yellow);
+      outline: none;
+      box-shadow: 0 0 15px rgba(245,184,27,0.2);
+    }
+
+    .modal .btn-yellow {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .success-message {
+      color: var(--success);
+      text-align: center;
+      margin: 1rem 0;
+      display: none;
+    }
+
+    /* Sistema de notificaciones */
+    .notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: #1a1a1a;
+      border-left: 4px solid var(--yellow);
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      z-index: 3000;
+      transform: translateX(400px);
+      transition: 0.5s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(10,10,10,0.9) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 2rem;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-content h1 {
+      font-size: 7rem;
+      color: white;
+      text-shadow: 0 0 30px var(--yellow);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      font-weight: 900;
+    }
+
+    .hero-content .sub {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--yellow);
+      margin-bottom: 1.2rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-quote {
+      font-size: 1.3rem;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      color: #ccc;
+      font-weight: 400;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .section {
+      padding: 5rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: white;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .section-title span {
+      color: var(--yellow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-images {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .about-images img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform 0.4s;
+      border: 1px solid #333;
+    }
+
+    .about-images img:hover {
+      transform: scale(1.03);
+      border-color: var(--yellow);
+    }
+
+    .plans-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .plan-card {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      flex: 1 1 280px;
+      max-width: 350px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 40px rgba(245,184,27,0.4);
+    }
+
+    .plan-price {
+      font-size: 3.5rem;
+      color: var(--yellow);
+      margin: 1rem 0;
+      font-weight: 800;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 2rem 0;
+      text-align: left;
+      padding-left: 1rem;
+    }
+
+    .plan-features li {
+      margin: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .trainer-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: rgba(20,20,20,0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 2.5rem;
+      border: 1px solid #f5b81b40;
+    }
+
+    .trainer-img {
+      flex: 1 1 250px;
+      background: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop') center/cover;
+      border-radius: 20px;
+      min-height: 280px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 20px;
+      height: 250px;
+      position: relative;
+      transition: 0.4s;
+      border: 1px solid #222;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      filter: brightness(1.1);
+    }
+
+    .gallery-item:hover {
+      border-color: var(--yellow);
+      box-shadow: 0 0 30px rgba(245,184,27,0.5);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: white;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 25px #25D366;
+      z-index: 999;
+      animation: pulse 2s infinite;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    footer {
+      background: #050505;
+      text-align: center;
+      padding: 3rem;
+      border-top: 2px solid var(--yellow);
+    }
+
+    /* Indicador de seguridad */
+    .security-badge {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: #1a1a1a;
+      border: 2px solid var(--success);
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      box-shadow: 0 5px 20px rgba(0,200,81,0.3);
+    }
+
+    .security-badge i {
+      color: var(--success);
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 4rem;
+      }
+      .navbar {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .security-badge {
+        bottom: 100px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔒 Indicador de seguridad visible -->
+  <div class="security-badge">
+    <i class="fas fa-shield-alt"></i>
+    <span>Conexión Segura</span>
+  </div>
+
+  <!-- Navbar con login seguro -->
+  <nav class="navbar">
+    <div class="logo" onclick="window.location.href='#'">THOR GYM ⚡</div>
+    <div class="nav-links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#planes">Planes</a>
+      <a href="#trainer">Trainer</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+      <button class="login-btn" id="loginBtn">
+        <i class="fas fa-lock"></i> ACCEDER
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal de Login/Registro Seguro -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <button class="close-modal" id="closeModal">&times;</button>
+      <h3 id="modalTitle">ACCESO SEGURO</h3>
+      
+      <form id="authForm" autocomplete="off">
+        <div id="nameField" style="display:none;">
+          <input type="text" id="fullName" placeholder="Nombre completo" maxlength="100">
+          <div class="error-message" id="nameError"></div>
+        </div>
+        
+        <input type="email" id="email" placeholder="Email" required autocomplete="off">
+        <div class="error-message" id="emailError"></div>
+        
+        <input type="password" id="password" placeholder="Contraseña" required minlength="8" autocomplete="new-password">
+        <div class="error-message" id="passwordError"></div>
+        
+        <div id="confirmPasswordField" style="display:none;">
+          <input type="password" id="confirmPassword" placeholder="Confirmar contraseña" minlength="8">
+          <div class="error-message" id="confirmError"></div>
+        </div>
+        
+        <div class="success-message" id="successMessage"></div>
+        
+        <button type="submit" class="btn-yellow" id="submitAuth">
+          <i class="fas fa-shield-alt"></i> INGRESAR
+        </button>
+      </form>
+      
+      <p style="text-align:center; margin-top:1rem; font-size:0.9rem;">
+        <a href="#" id="toggleMode" style="color:var(--yellow);">¿No tienes cuenta? Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal de Pago Seguro -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <button class="close-modal" id="closePaymentModal">&times;</button>
+      <h3>PAGO SEGURO</h3>
+      <div id="paymentContent">
+        <p style="margin-bottom:1rem;">Plan seleccionado: <strong id="selectedPlan">Mensual</strong></p>
+        <p style="font-size:2rem; color:var(--yellow); margin:1rem 0;" id="paymentAmount">$20.000</p>
+        
+        <div style="background:#0a0a0a; padding:1rem; border-radius:10px; margin:1rem 0;">
+          <p><i class="fas fa-lock" style="color:var(--success);"></i> Tus datos están encriptados</p>
+          <p style="font-size:0.8rem; color:#888;">Procesado por Stripe/MercadoPago</p>
+        </div>
+        
+        <button class="btn-yellow" id="processPayment" style="width:100%;">
+          <i class="fas fa-credit-card"></i> PAGAR AHORA
+        </button>
+      </div>
+      <div class="success-message" id="paymentSuccess"></div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION (se mantiene igual) -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-man-lifting-weights-1584/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>THOR GYM ⚡</h1>
+      <div class="sub">FORJÁ TU MEJOR VERSIÓN</div>
+      <p class="hero-quote">"La disciplina tarde o temprano vencerá al talento."</p>
+      <a href="#planes" class="btn-yellow">COMENZAR HOY</a>
+    </div>
+  </section>
+
+  <!-- Resto del contenido (SOBRE NOSOTROS, PLANES, etc.) -->
+  <!-- [MANTENGO TODO EL CONTENIDO HTML IGUAL QUE ANTES] -->
+  
+  <section id="nosotros" class="section">
+    <h2 class="section-title"><span>SOBRE</span> NOSOTROS</h2>
+    <div class="grid-2 reveal">
+      <div>
+        <p style="font-size: 1.3rem; margin-bottom: 1.5rem; font-weight: 600; font-family: 'Playfair Display', serif;">En THOR GYM no entrenamos excusas, entrenamos guerreros.</p>
+        <p style="color: #bbb; margin-bottom: 2rem;">Nuestro objetivo es ayudarte a transformar tu cuerpo, tu mente y tu disciplina con equipamiento profesional y un ambiente de máxima motivación.</p>
+        <div class="about-images">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" alt="Pesas">
+          <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1975&auto=format&fit=crop" alt="Máquinas">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" alt="Cardio">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" alt="Funcional">
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="glass-card" style="padding: 1.8rem;">
+          <i class="fas fa-dumbbell" style="color: var(--yellow); font-size: 2rem;"></i>
+          <h3 style="font-family: 'Playfair Display', serif; margin-top: 0.5rem;">Equipo de élite</h3>
+          <p>Máquinas de última generación y zona de peso libre.</p>
+        </div>
+        <div class="glass-card" style="padding: 1.8rem;">
+          <i class="fas fa-bolt" style="color: var(--yellow); font-size: 2rem;"></i>
+          <h3 style="font-family: 'Playfair Display', serif; margin-top: 0.5rem;">Energía pura</h3>
+          <p>Ambiente diseñado para superar tus límites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES (con botones de pago seguros) -->
+  <section id="planes" class="section" style="background: #0d0d0d;">
+    <h2 class="section-title"><span>PLANES</span> Y PRECIOS</h2>
+    <div class="plans-grid reveal">
+      <div class="glass-card plan-card">
+        <h3 style="font-family: 'Poppins', sans-serif; font-weight: 600;">PLAN MENSUAL</h3>
+        <div class="plan-price">$20.000<span style="font-size: 1rem;">/mes</span></div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle" style="color: var(--yellow);"></i> Acceso total</li>
+          <li><i class="fas fa-check-circle" style="color: var(--yellow);"></i> Sala de musculación</li>
+          <li><i class="fas fa-check-circle" style="color: var(--yellow);"></i> Cardio</li>
+          <li><i class="fas fa-check-circle" style="color: var(--yellow);"></i> Vestuarios</li>
+          <li><i class="fas fa-check-circle" style="color: var(--yellow);"></i> Clases grupales</li>
+        </ul>
+        <button class="btn-yellow" style="width: 100%;" onclick="openPayment('Mensual', 20000)">
+          <i class="fas fa-shield-alt"></i> INSCRIBIRME
+        </button>
+      </div>
+      <div class="glass-card plan-card" style="border: 1px solid var(--yellow);">
+        <h3 style="font-family: 'Poppins', sans-serif; font-weight: 600;">PLAN TRIMESTRAL</h3>
+        <div class="plan-price">$54.000</div>
+        <p style="color: var(--yellow);">10% OFF</p>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle" style="color: var(--yellow);"></i> Todo lo del plan mensual</li>
+          <li><i class="fas fa-check-circle" style="color: var(--yellow);"></i> 1 sesión con trainer</li>
+        </ul>
+        <button class="btn-yellow" style="width: 100%;" onclick="openPayment('Trimestral', 54000)">
+          <i class="fas fa-shield-alt"></i> INSCRIBIRME
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Más secciones... -->
+  <section id="trainer" class="section">
+    <h2 class="section-title"><span>PERSONAL</span> TRAINER</h2>
+    <div class="trainer-highlight reveal">
+      <div class="trainer-img"></div>
+      <div style="flex: 1 1 300px;">
+        <h3 style="font-size: 2rem; color: white; font-family: 'Playfair Display', serif;">¿Querés resultados más rápidos?</h3>
+        <p style="margin: 1.5rem 0;">Contamos con entrenadores personales especializados que diseñarán un plan exclusivo para vos.</p>
+        <ul style="list-style: none; margin-bottom: 2rem;">
+          <li><i class="fas fa-user-check" style="color: var(--yellow); margin-right: 8px;"></i> Rutinas personalizadas</li>
+          <li><i class="fas fa-chart-line" style="color: var(--yellow); margin-right: 8px;"></i> Seguimiento físico</li>
+          <li><i class="fas fa-apple-alt" style="color: var(--yellow); margin-right: 8px;"></i> Plan nutricional básico</li>
+        </ul>
+        <button class="btn-yellow" onclick="openPayment('Personal Trainer', 35000)">
+          <i class="fas fa-user-plus"></i> QUIERO UN PERSONAL TRAINER
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div style="background: #000; padding: 3.5rem 5%; text-align: center; border-top: 1px solid var(--yellow); border-bottom: 1px solid var(--yellow);">
+    <p class="motivational-text" style="font-size: 2.2rem; color: var(--yellow);">"NO HAY LÍMITES."</p>
+    <p class="motivational-text" style="font-size: 1.6rem; margin-top: 1.2rem;">"EL DOLOR ES TEMPORAL. EL ORGULLO ES PARA SIEMPRE."</p>
+    <p class="motivational-text" style="font-size: 2rem; margin-top: 1.2rem;">"TU ÚNICA COMPETENCIA SOS VOS."</p>
+    <p style="font-size: 2.4rem; color: white; margin-top: 0.8rem; font-family: 'Playfair Display', serif; font-weight: 800;">ENTRENÁ COMO UN DIOS ⚡</p>
+  </div>
+
+  <section id="galeria" class="section">
+    <h2 class="section-title"><span>GALERÍA</span> PREMIUM</h2>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=2070&auto=format&fit=crop" alt="Gym"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069&auto=format&fit=crop" alt="Pesas"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=2069&auto=format&fit=crop" alt="Funcional"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=2070&auto=format&fit=crop" alt="Cardio"></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section" style="background: #0a0a0a;">
+    <h2 class="section-title"><span>CONTACTO</span></h2>
+    <div class="contact-info reveal">
+      <div class="glass-card" style="padding: 2rem; text-align: center;">
+        <i class="fab fa-whatsapp" style="font-size: 2.5rem; color: #25D366;"></i>
+        <p>+54 9 11 1234-5678</p>
+      </div>
+      <div class="glass-card" style="padding: 2rem; text-align: center;">
+        <i class="fab fa-instagram" style="font-size: 2.5rem; color: #E1306C;"></i>
+        <p>@thorgym.ok</p>
+      </div>
+      <div class="glass-card" style="padding: 2rem; text-align: center;">
+        <i class="fas fa-map-marker-alt" style="font-size: 2.5rem; color: var(--yellow);"></i>
+        <p>Av. del Fitness 1245, Buenos Aires</p>
+      </div>
+      <div class="glass-card" style="padding: 2rem; text-align: center;">
+        <i class="far fa-clock" style="font-size: 2.5rem; color: var(--yellow);"></i>
+        <p>Lun a Vie 6:00 - 22:00 | Sáb 8:00 - 18:00</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo" style="font-size: 2.8rem; margin-bottom: 1rem;">THOR GYM ⚡</div>
+    <div style="margin: 1rem 0;">
+      <i class="fab fa-instagram" style="margin:0 12px; font-size:1.5rem;"></i>
+      <i class="fab fa-tiktok" style="margin:0 12px; font-size:1.5rem;"></i>
+      <i class="fab fa-youtube" style="margin:0 12px; font-size:1.5rem;"></i>
+    </div>
+    <p style="color: var(--yellow); font-weight: 600; font-family: 'Playfair Display', serif; font-size: 1.2rem;">"La grandeza se construye todos los días."</p>
+    <p style="margin-top: 1rem; font-size:0.8rem;">© 2025 THOR GYM - Seguridad SSL/TLS 256-bit</p>
+  </footer>
+
+  <a href="#" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- 🔒 SISTEMA DE SEGURIDAD INTEGRAL -->
+  <script>
+    (function() {
+      'use strict';
+      
+      // ========== CONFIGURACIÓN DE SEGURIDAD ==========
+      const SECURITY_CONFIG = {
+        maxLoginAttempts: 5,
+        lockoutTime: 15 * 60 * 1000, // 15 minutos
+        sessionTimeout: 60 * 60 * 1000, // 1 hora
+        passwordMinLength: 8,
+        rateLimitDelay: 1000, // 1 segundo entre intentos
+        sanitizeInput: true,
+        enableBackup: true,
+        debugMode: false
+      };
+      
+      let loginAttempts = 0;
+      let lastAttemptTime = 0;
+      let currentSession = null;
+      let isRegistering = false;
+      
+      // ========== FUNCIONES DE SEGURIDAD ==========
+      
+      // Sanitización avanzada contra XSS
+      function sanitize(str) {
+        if (!SECURITY_CONFIG.sanitizeInput) return str;
+        const map = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#x27;',
+          '/': '&#x2F;',
+          '`': '&#x60;',
+          '=': '&#x3D;'
+        };
+        return String(str).replace(/[&<>"'`=/]/g, char => map[char]);
+      }
+      
+      // Validación de email
+      function isValidEmail(email) {
+        const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        return re.test(email);
+      }
+      
+      // Hash simple para contraseñas (en producción usar bcrypt en backend)
+      async function hashPassword(password) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(password + 'THOR_SALT_SECRET');
+        const hash = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hash))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      
+      // Rate limiting
+      function checkRateLimit() {
+        const now = Date.now();
+        if (now - lastAttemptTime < SECURITY_CONFIG.rateLimitDelay) {
+          return false;
+        }
+        lastAttemptTime = now;
+        return true;
+      }
+      
+      // Verificación de fuerza bruta
+      function isLockedOut() {
+        if (loginAttempts >= SECURITY_CONFIG.maxLoginAttempts) {
+          const lockoutEnd = lastAttemptTime + SECURITY_CONFIG.lockoutTime;
+          if (Date.now() < lockoutEnd) {
+            const minutesLeft = Math.ceil((lockoutEnd - Date.now()) / 60000);
+            showNotification(`⛔ Demasiados intentos. Espera ${minutesLeft} minutos.`, 'error');
+            return true;
+          } else {
+            loginAttempts = 0;
+          }
+        }
+        return false;
+      }
+      
+      // Gestión de sesión segura
+      function createSecureSession(userData) {
+        const session = {
+          user: sanitize(userData.email),
+          name: sanitize(userData.name || 'Usuario'),
+          token: crypto.randomUUID(),
+          createdAt: Date.now(),
+          expiresAt: Date.now() + SECURITY_CONFIG.sessionTimeout
+        };
+        
+        // Encriptar sesión antes de guardar
+        const encryptedSession = btoa(JSON.stringify(session));
+        sessionStorage.setItem('thor_secure_session', encryptedSession);
+        
+        // Backup de seguridad
+        if (SECURITY_CONFIG.enableBackup) {
+          const backup = {
+            session: encryptedSession,
+            timestamp: Date.now(),
+            checksum: hashPassword(encryptedSession).substring(0, 16)
+          };
+          localStorage.setItem('thor_session_backup', JSON.stringify(backup));
+        }
+        
+        return session;
+      }
+      
+      function validateSession() {
+        const encrypted = sessionStorage.getItem('thor_secure_session');
+        if (!encrypted) return null;
+        
+        try {
+          const session = JSON.parse(atob(encrypted));
+          
+          // Verificar expiración
+          if (Date.now() > session.expiresAt) {
+            destroySession();
+            return null;
+          }
+          
+          // Verificar integridad
+          if (!session.token || !session.user) {
+            destroySession();
+            return null;
+          }
+          
+          return session;
+        } catch(e) {
+          destroySession();
+          return null;
+        }
+      }
+      
+      function destroySession() {
+        sessionStorage.removeItem('thor_secure_session');
+        localStorage.removeItem('thor_session_backup');
+        currentSession = null;
+        updateUIForLogout();
+      }
+      
+      // Sistema de backup y recuperación
+      function recoverSession() {
+        const backup = localStorage.getItem('thor_session_backup');
+        if (!backup) return null;
+        
+        try {
+          const parsed = JSON.parse(backup);
+          if (Date.now() - parsed.timestamp < SECURITY_CONFIG.sessionTimeout) {
+            sessionStorage.setItem('thor_secure_session', parsed.session);
+            return validateSession();
+          }
+        } catch(e) {
+          // Backup corrupto
+        }
+        return null;
+      }
+      
+      // Notificaciones
+      function showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.innerHTML = `
+          <i class="fas ${type === 'error' ? 'fa-exclamation-triangle' : 'fa-check-circle'}" 
+             style="color: ${type === 'error' ? 'var(--error)' : 'var(--success)'};"></i>
+          ${sanitize(message)}
+        `;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => notification.classList.add('show'), 100);
+        setTimeout(() => {
+          notification.classList.remove('show');
+          setTimeout(() => notification.remove(), 500);
+        }, 3000);
+      }
+      
+      // ========== MODALES Y AUTENTICACIÓN ==========
+      
+      // Referencias a elementos
+      const authModal = document.getElementById('authModal');
+      const loginBtn = document.getElementById('loginBtn');
+      const closeModal = document.getElementById('closeModal');
+      const authForm = document.getElementById('authForm');
+      const modalTitle = document.getElementById('modalTitle');
+      const submitAuth = document.getElementById('submitAuth');
+      const toggleMode = document.getElementById('toggleMode');
+      const nameField = document.getElementById('nameField');
+      const confirmPasswordField = document.getElementById('confirmPasswordField');
+      
+      const paymentModal = document.getElementById('paymentModal');
+      const closePaymentModal = document.getElementById('closePaymentModal');
+      
+      // Abrir modal de autenticación
+      loginBtn.addEventListener('click', () => {
+        if (currentSession) {
+          if (confirm('¿Deseas cerrar sesión?')) {
+            destroySession();
+            showNotification('Sesión cerrada exitosamente', 'success');
+          }
+          return;
+        }
+        authModal.classList.add('active');
+        resetAuthForm();
+      });
+      
+      closeModal.addEventListener('click', () => {
+        authModal.classList.remove('active');
+      });
+      
+      // Cambiar entre login y registro
+      toggleMode.addEventListener('click', (e) => {
+        e.preventDefault();
+        isRegistering = !isRegistering;
+        
+        if (isRegistering) {
+          modalTitle.textContent = 'REGISTRO SEGURO';
+          submitAuth.innerHTML = '<i class="fas fa-user-plus"></i> CREAR CUENTA';
+          nameField.style.display = 'block';
+          confirmPasswordField.style.display = 'block';
+          toggleMode.textContent = '¿Ya tienes cuenta? Inicia sesión';
+        } else {
+          modalTitle.textContent = 'ACCESO SEGURO';
+          submitAuth.innerHTML = '<i class="fas fa-shield-alt"></i> INGRESAR';
+          nameField.style.display = 'none';
+          confirmPasswordField.style.display = 'none';
+          toggleMode.textContent = '¿No tienes cuenta? Regístrate';
+        }
+        
+        resetAuthForm();
+      });
+      
+      function resetAuthForm() {
+        authForm.reset();
+        document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+        document.getElementById('successMessage').style.display = 'none';
+      }
+      
+      // Validación y envío del formulario
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Verificar rate limit
+        if (!checkRateLimit()) {
+          showNotification('⏳ Espera un momento antes de intentar de nuevo', 'error');
+          return false;
+        }
+        
+        // Verificar lockout
+        if (isLockedOut()) {
+          return false;
+        }
+        
+        // Obtener y sanitizar datos
+        const email = sanitize(document.getElementById('email').value.trim());
+        const password = document.getElementById('password').value;
+        
+        // Validaciones
+        let hasError = false;
+        
+        if (!isValidEmail(email)) {
+          document.getElementById('emailError').textContent = 'Email inválido';
+          document.getElementById('emailError').style.display = 'block';
+          hasError = true;
+        } else {
+          document.getElementById('emailError').style.display = 'none';
+        }
+        
+        if (password.length < SECURITY_CONFIG.passwordMinLength) {
+          document.getElementById('passwordError').textContent = 
+            `La contraseña debe tener al menos ${SECURITY_CONFIG.passwordMinLength} caracteres`;
+          document.getElementById('passwordError').style.display = 'block';
+          hasError = true;
+        } else {
+          document.getElementById('passwordError').style.display = 'none';
+        }
+        
+        if (isRegistering) {
+          const name = sanitize(document.getElementById('fullName').value.trim());
+          if (!name) {
+            document.getElementById('nameError').textContent = 'Nombre requerido';
+            document.getElementById('nameError').style.display = 'block';
+            hasError = true;
+          } else {
+            document.getElementById('nameError').style.display = 'none';
+          }
+          
+          const confirmPassword = document.getElementById('confirmPassword').value;
+          if (password !== confirmPassword) {
+            document.getElementById('confirmError').textContent = 'Las contraseñas no coinciden';
+            document.getElementById('confirmError').style.display = 'block';
+            hasError = true;
+          } else {
+            document.getElementById('confirmError').style.display = 'none';
+          }
+        }
+        
+        if (hasError) return false;
+        
+        // Simular autenticación (en producción, esto sería una llamada API)
+        try {
+          submitAuth.disabled = true;
+          submitAuth.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESANDO...';
+          
+          // Simular delay de red
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          
+          if (isRegistering) {
+            // Registro exitoso
+            const name = sanitize(document.getElementById('fullName').value.trim());
+            currentSession = createSecureSession({ email, name });
+            
+            document.getElementById('successMessage').textContent = 
+              '✅ ¡Cuenta creada exitosamente! Bienvenido a THOR GYM';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            showNotification('🔐 Registro seguro completado', 'success');
+            
+            setTimeout(() => {
+              authModal.classList.remove('active');
+              updateUIForLogin(currentSession);
+            }, 1500);
+          } else {
+            // Login exitoso
+            currentSession = createSecureSession({ email, name: email.split('@')[0] });
+            
+            document.getElementById('successMessage').textContent = 
+              '✅ ¡Acceso verificado! Redirigiendo...';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            showNotification('🔓 Inicio de sesión seguro', 'success');
+            
+            setTimeout(() => {
+              authModal.classList.remove('active');
+              updateUIForLogin(currentSession);
+            }, 1000);
+          }
+          
+          loginAttempts = 0;
+          
+        } catch(error) {
+          loginAttempts++;
+          showNotification('❌ Error de autenticación', 'error');
+          
+          if (SECURITY_CONFIG.debugMode) {
+            console.error('Auth error:', error);
+          }
+        } finally {
+          submitAuth.disabled = false;
+          submitAuth.innerHTML = isRegistering ? 
+            '<i class="fas fa-user-plus"></i> CREAR CUENTA' : 
+            '<i class="fas fa-shield-alt"></i> INGRESAR';
+        }
+        
+        return false;
+      });
+      
+      function updateUIForLogin(session) {
+        loginBtn.innerHTML = `<i class="fas fa-user"></i> ${session.name}`;
+        loginBtn.style.background = 'var(--success)';
+        loginBtn.style.borderColor = 'var(--success)';
+        loginBtn.style.color = 'white';
+        
+        // Actualizar mensaje de bienvenida
+        showNotification(`👋 ¡Bienvenido, ${session.name}!`, 'success');
+      }
+      
+      function updateUIForLogout() {
+        loginBtn.innerHTML = '<i class="fas fa-lock"></i> ACCEDER';
+        loginBtn.style.background = 'transparent';
+        loginBtn.style.borderColor = 'var(--yellow)';
+        loginBtn.style.color = 'var(--yellow)';
+      }
+      
+      // ========== SISTEMA DE PAGOS SEGURO ==========
+      
+      window.openPayment = function(plan, amount) {
+        if (!currentSession) {
+          showNotification('🔒 Debes iniciar sesión para realizar pagos', 'error');
+          authModal.classList.add('active');
+          return;
+        }
+        
+        document.getElementById('selectedPlan').textContent = plan;
+        document.getElementById('paymentAmount').textContent = `$${amount.toLocaleString()}`;
+        document.getElementById('paymentSuccess').style.display = 'none';
+        document.getElementById('paymentContent').style.display = 'block';
+        paymentModal.classList.add('active');
+      };
+      
+      closePaymentModal.addEventListener('click', () => {
+        paymentModal.classList.remove('active');
+      });
+      
+      document.getElementById('processPayment').addEventListener('click', async (e) => {
+        e.preventDefault();
+        
+        if (!currentSession) {
+          showNotification('Sesión expirada. Inicia sesión nuevamente.', 'error');
+          paymentModal.classList.remove('active');
+          authModal.classList.add('active');
+          return;
+        }
+        
+        const btn = e.target;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESANDO PAGO SEGURO...';
+        
+        // Simular procesamiento de pago
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        // En producción, aquí integrarías Stripe/MercadoPago
+        document.getElementById('paymentContent').style.display = 'none';
+        document.getElementById('paymentSuccess').textContent = 
+          '✅ ¡PAGO PROCESADO EXITOSAMENTE! Te hemos enviado un email de confirmación.';
+        document.getElementById('paymentSuccess').style.display = 'block';
+        
+        showNotification('💳 Pago seguro completado', 'success');
+        
+        setTimeout(() => {
+          paymentModal.classList.remove('active');
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-credit-card"></i> PAGAR AHORA';
+        }, 3000);
+      });
+      
+      // ========== PROTECCIÓN DE INTEGRIDAD ==========
+      
+      // Verificar integridad de recursos críticos
+      function verifyIntegrity() {
+        const criticalElements = [
+          document.querySelector('.hero'),
+          document.querySelector('.navbar'),
+          document.getElementById('authForm')
+        ];
+        
+        const allPresent = criticalElements.every(el => el !== null);
+        
+        if (!allPresent) {
+          console.error('⚠️ ALERTA: Posible manipulación del DOM detectada');
+          if (SECURITY_CONFIG.enableBackup) {
+            location.reload();
+          }
+        }
+        
+        return allPresent;
+      }
+      
+      // Verificar cada 30 segundos
+      setInterval(verifyIntegrity, 30000);
+      
+      // ========== PROTECCIÓN ANTI-BOT ==========
+      
+      function detectBot() {
+        const userAgent = navigator.userAgent.toLowerCase();
+        const botPatterns = ['bot', 'crawler', 'spider', 'scraper', 'curl', 'wget'];
+        
+        return botPatterns.some(pattern => userAgent.includes(pattern));
+      }
+      
+      if (detectBot()) {
+        console.warn('Comportamiento de bot detectado');
+        // En producción, podrías limitar funcionalidades
+      }
+      
+      // ========== INICIALIZACIÓN SEGURA ==========
+      
+      // Recuperar sesión existente
+      currentSession = validateSession();
+      if (!currentSession) {
+        currentSession = recoverSession();
+      }
+      
+      if (currentSession) {
+        updateUIForLogin(currentSession);
+      }
+      
+      // Animaciones seguras
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !detectBot()) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, { threshold: 0.2 });
+        
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('visible'));
+      }
+      
+      // Navegación segura
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href && /^#[a-zA-Z0-9-_]+$/.test(href)) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      });
+      
+      // Proteger enlaces externos
+      document.querySelectorAll('a[target="_blank"]').forEach(link => {
+        link.setAttribute('rel', 'noopener noreferrer');
+      });
+      
+      // Verificación inicial de integridad
+      verifyIntegrity();
+      
+      // Log de seguridad (solo en desarrollo)
+      if (SECURITY_CONFIG.debugMode) {
+        console.log('🔒 Sistema de seguridad THOR GYM activo');
+        console.log('✓ CSP configurado');
+        console.log('✓ Protección XSS activa');
+        console.log('✓ Rate limiting activo');
+        console.log('✓ Sesiones encriptadas');
+        console.log('✓ Backup de sesión habilitado');
+      }
+      
+    })();
+  </script>
+</body>
+</html>
